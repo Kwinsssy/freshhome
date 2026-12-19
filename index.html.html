@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>FreshHome — пространство чистоты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --paper: #fffefa;
+      --ink: #202b25;
+      --muted: #737b73;
+      --green: #315b45;
+      --green-dark: #244534;
+      --sage: #e6ebe2;
+      --line: #e5e7df;
+      --sand: #e8dfd0;
+      --radius: 24px;
+      --shadow: 0 18px 55px rgba(35, 48, 39, .08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1180px, 88%); margin: 0 auto; }
+    header {
+      min-height: 86px; display: flex; align-items: center; justify-content: space-between;
+      gap: 28px; width: min(1280px, 90%); margin: 0 auto;
+    }
+    .logo {
+      font: 800 25px "Manrope", sans-serif; letter-spacing: -1.4px;
+      color: var(--green); text-decoration: none; white-space: nowrap;
+    }
+    .logo span { color: #a4ad99; }
+    nav { display: flex; gap: 34px; align-items: center; }
+    nav a { text-decoration: none; color: #59645b; font-size: 14px; font-weight: 600; transition: color .2s; }
+    nav a:hover { color: var(--green); }
+    .nav-cta, .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border: 0; border-radius: 999px; padding: 15px 23px; text-decoration: none;
+      background: var(--green); color: white; font: 700 14px "DM Sans", sans-serif;
+      cursor: pointer; transition: .25s ease;
+    }
+    .nav-cta:hover, .btn:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .btn-light { background: var(--paper); color: var(--green); border: 1px solid var(--line); }
+    .btn-light:hover { background: var(--sage); color: var(--green-dark); }
+    .hero { padding: 42px 0 86px; }
+    .hero-panel {
+      min-height: 570px; position: relative; overflow: hidden; border-radius: 34px;
+      display: flex; align-items: center; background: #e7e9df; box-shadow: var(--shadow);
+    }
+    .hero-photo {
+      position: absolute; inset: 0 0 0 42%;
+      background: linear-gradient(90deg, #e7e9df 0%, rgba(231,233,223,.15) 35%, rgba(20,30,22,.04) 100%),
+        url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1800&auto=format&fit=crop&q=85") center/cover;
+    }
+    .hero-content { position: relative; z-index: 1; width: 57%; padding: 72px 0 72px 7%; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; color: var(--green);
+      font-size: 11px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .eyebrow:before { content: ""; width: 27px; height: 1px; background: var(--green); }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; }
+    h1 { font-size: clamp(42px, 5.3vw, 70px); line-height: 1.08; letter-spacing: -3.4px; max-width: 650px; }
+    .hero-content p { max-width: 440px; margin: 24px 0 31px; color: #657067; font-size: 16px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 35px; color: #657067; font-size: 12px; font-weight: 600; }
+    .hero-note span:before { content: "✓"; color: var(--green); margin-right: 7px; font-weight: 800; }
+    .intro-row { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 34px; }
+    .section-kicker { color: #879183; font-size: 11px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase; margin-bottom: 12px; }
+    h2 { font-size: clamp(32px, 4vw, 46px); line-height: 1.15; letter-spacing: -1.8px; }
+    .section-desc { max-width: 390px; color: var(--muted); font-size: 14px; }
+    section.content-section { padding: 78px 0; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .service-card {
+      background: var(--paper); border: 1px solid #eeeee8; border-radius: var(--radius);
+      padding: 30px; min-height: 245px; box-shadow: 0 8px 28px rgba(35,48,39,.035);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .service-number { display: inline-flex; width: 43px; height: 43px; border-radius: 50%; align-items: center; justify-content: center; background: var(--sage); color: var(--green); font-weight: 700; font-size: 12px; margin-bottom: 28px; }
+    .service-card h3 { font-size: 20px; letter-spacing: -.5px; margin-bottom: 12px; }
+    .service-card p { color: var(--muted); font-size: 14px; }
+    .about-band { background: var(--green); color: white; padding: 70px 0; }
+    .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: center; }
+    .about-band .section-kicker { color: #c1d0c0; }
+    .about-band h2 { max-width: 520px; }
+    .about-copy { color: #d3ddd2; font-size: 15px; line-height: 1.9; }
+    .about-points { display: flex; gap: 25px; flex-wrap: wrap; margin-top: 25px; }
+    .about-point strong { display: block; font: 800 25px "Manrope"; }
+    .about-point span { color: #c1d0c0; font-size: 12px; }
+    .calculator-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: center; }
+    .calculator-copy p { margin-top: 20px; max-width: 420px; color: var(--muted); }
+    .calculator-card, .booking-card { background: var(--paper); border: 1px solid var(--line); border-radius: 28px; padding: 34px; box-shadow: var(--shadow); }
+    .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 17px; }
+    .field label { font-size: 12px; color: #69736a; font-weight: 700; }
+    input, select, textarea {
+      width: 100%; padding: 15px 16px; border: 1px solid #e1e5dc; border-radius: 13px;
+      background: #fff; color: var(--ink); font: 14px "DM Sans", sans-serif; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #78947c; box-shadow: 0 0 0 4px rgba(49,91,69,.09); }
+    textarea { min-height: 110px; resize: vertical; }
+    .price-box { background: var(--sage); border-radius: 17px; padding: 19px 21px; margin: 22px 0; }
+    .price-box small { display: block; color: #6d786d; font-size: 12px; margin-bottom: 4px; }
+    #result { color: var(--green); font: 800 25px "Manrope", sans-serif; }
+    .btn-full { width: 100%; }
+    .booking-section { background: #eeeee7; }
+    .booking-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: start; }
+    .booking-copy p { color: var(--muted); margin-top: 18px; max-width: 350px; }
+    .booking-card { max-width: 620px; width: 100%; }
+    #formMessage { font-size: 14px; color: var(--green); }
+    footer { padding: 30px 0; background: #202b25; color: #d6ddd4; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 12px; }
+    .footer-brand { font: 800 20px "Manrope"; color: white; }
+    .footer-note { color: #aeb9ad; }
+    @media (max-width: 800px) {
+      header { min-height: 76px; }
+      nav { gap: 15px; }
+      nav a { font-size: 12px; }
+      .nav-cta { display: none; }
+      .hero { padding: 18px 0 55px; }
+      .hero-panel { min-height: 0; display: block; }
+      .hero-photo { position: relative; inset: auto; display: block; height: 270px; background: url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&auto=format&fit=crop&q=85") center/cover; }
+      .hero-content { width: 100%; padding: 38px 7% 42px; }
+      h1 { letter-spacing: -2px; }
+      .intro-row { display: block; }
+      .section-desc { margin-top: 15px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: auto; }
+      .about-inner, .calculator-layout, .booking-layout { grid-template-columns: 1fr; gap: 30px; }
+      section.content-section { padding: 58px 0; }
+      .calculator-card, .booking-card { padding: 24px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: 90%; }
+      header { width: 90%; flex-wrap: wrap; padding: 17px 0; }
+      nav { width: 100%; justify-content: space-between; order: 2; }
+      .logo { font-size: 23px; }
+      .hero-content { padding: 32px 7% 36px; }
+      h1 { font-size: 42px; }
+      .hero-content p { font-size: 14px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .hero-note { flex-direction: column; gap: 8px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="#">fresh<span>home.</span></a>
+    <nav aria-label="Основная навигация">
+      <a href="#services">Услуги</a>
+      <a href="#about">О нас</a>
+      <a href="#calculator">Стоимость</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="nav-cta" href="#booking">Оставить заявку ↗</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-panel">
+          <div class="hero-photo" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="eyebrow">FreshHome cleaning</div>
+            <h1>Чистота, в которой легко дышать.</h1>
+            <p>Профессиональная уборка квартир и домов. Заботимся о вашем пространстве, чтобы у вас оставалось больше времени на жизнь.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#calculator">Рассчитать стоимость ↗</a>
+              <a class="btn btn-light" href="#services">Наши услуги</a>
+            </div>
+            <div class="hero-note">
+              <span>Удобная онлайн-заявка</span>
+              <span>Предварительный расчёт</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="services">
+      <div class="wrap">
+        <div class="intro-row">
+          <div>
+            <div class="section-kicker">Что мы делаем</div>
+            <h2>Уборка под ваш ритм жизни</h2>
+          </div>
+          <p class="section-desc">Выберите подходящий формат — мы поможем вернуть вашему дому ощущение свежести и порядка.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-number">01</div>
+            <h3>Уборка квартир</h3>
+            <p>Поддерживающая уборка для чистоты и уюта каждый день.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-number">02</div>
+            <h3>Генеральная уборка</h3>
+            <p>Комплексная уборка с вниманием к деталям и труднодоступным местам.</p>
+          </article>
+          <article class="service-card">
+            <div class="service-number">03</div>
+            <h3>После ремонта</h3>
+            <p>Помогаем подготовить помещение к комфортной жизни после ремонта.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-band" id="about">
+      <div class="wrap about-inner">
+        <div>
+          <div class="section-kicker">FreshHome approach</div>
+          <h2>Ваш дом заслуживает особенного внимания.</h2>
+          <div class="about-points">
+            <div class="about-point"><strong>01</strong><span>Внимание к деталям</span></div>
+            <div class="about-point"><strong>02</strong><span>Удобный заказ</span></div>
+            <div class="about-point"><strong>03</strong><span>Понятный расчёт</span></div>
+          </div>
+        </div>
+        <p class="about-copy">Мы верим, что чистота — это не просто порядок, а ощущение спокойствия и комфорта. Выберите услугу, укажите параметры помещения и оставьте заявку онлайн. Этот блок можно будет адаптировать под реальные преимущества конкретной компании.</p>
+      </div>
+    </section>
+
+    <section class="content-section" id="calculator">
+      <div class="wrap calculator-layout">
+        <div class="calculator-copy">
+          <div class="section-kicker">Простой расчёт</div>
+          <h2>Узнайте предварительную стоимость</h2>
+          <p>Укажите тип уборки, количество комнат и площадь. Расчёт обновится автоматически.</p>
+        </div>
+        <div class="calculator-card">
+          <div class="field">
+            <label for="cleaningType">Тип уборки</label>
+            <select id="cleaningType">
+              <option value="1500">Поддерживающая уборка</option>
+              <option value="2500">Генеральная уборка</option>
+              <option value="3500">Уборка после ремонта</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rooms">Количество комнат</label>
+            <select id="rooms">
+              <option value="1">1 комната</option>
+              <option value="2">2 комнаты</option>
+              <option value="3">3 комнаты</option>
+              <option value="4">4 комнаты</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="area">Площадь помещения</label>
+            <select id="area">
+              <option value="30">До 30 м²</option>
+              <option value="50">31–50 м²</option>
+              <option value="70">51–70 м²</option>
+              <option value="90">71–90 м²</option>
+              <option value="110">Более 90 м²</option>
+            </select>
+          </div>
+          <div class="price-box">
+            <small>Предварительная стоимость</small>
+            <div id="result">Стоимость появится здесь</div>
+          </div>
+          <button class="btn btn-full" type="button" onclick="orderCleaning()">Перейти к заявке ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section booking-section" id="booking">
+      <div class="wrap booking-layout">
+        <div class="booking-copy">
+          <div class="section-kicker">Связаться с нами</div>
+          <h2>Давайте начнём с чистоты.</h2>
+          <p>Оставьте контактные данные и выберите услугу. Мы свяжемся с вами, чтобы уточнить детали.</p>
+        </div>
+        <form class="booking-card" id="bookingForm">
+          <input type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;">
+          <div class="field">
+            <label for="customerName">Ваше имя</label>
+            <input id="customerName" type="text" name="name" placeholder="Как к вам обращаться?" required>
+          </div>
+          <div class="field">
+            <label for="customerPhone">Телефон</label>
+            <input id="customerPhone" type="tel" name="phone" placeholder="+7 ___ ___-__-__" required>
+          </div>
+          <div class="field">
+            <label for="service">Какая уборка нужна?</label>
+            <select id="service" name="service" required>
+              <option value="">Выберите услугу</option>
+              <option>Уборка квартиры</option>
+              <option>Генеральная уборка</option>
+              <option>Уборка после ремонта</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="comment">Комментарий</label>
+            <textarea id="comment" name="comment" placeholder="Площадь, удобное время или пожелания"></textarea>
+          </div>
+          <button class="btn btn-full" type="submit">Отправить заявку ↗</button>
+          <p id="formMessage" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">freshhome.</div>
+      <div>FreshHome Cleaning © 2026</div>
+      <div class="footer-note">Демонстрационный проект</div>
+    </div>
+  </footer>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwCfyats2d-ang-aSQoKzb-C1kSdq2ZVcqYyy038fBs0P8tbQQRhwL5rvedJkbCiBqXbA/exec";
+
+    document.getElementById("bookingForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const form = this;
+      const message = document.getElementById("formMessage");
+      const button = form.querySelector('button[type="submit"]');
+
+      const data = {
+        name: form.querySelector('[name="name"]').value.trim(),
+        phone: form.querySelector('[name="phone"]').value.trim(),
+        service: form.querySelector('[name="service"]').value,
+        comment: form.querySelector('[name="comment"]').value.trim(),
+        website: form.querySelector('[name="website"]').value.trim()
+      };
+
+      button.disabled = true;
+      message.textContent = "Отправляем заявку...";
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(data)
+        });
+
+        message.innerHTML = `
+          <div style="background:#e8f1e8;color:#315b45;padding:18px;border-radius:14px;margin-top:12px;">
+            <strong>✓ Заявка отправлена!</strong>
+            <p>Спасибо за обращение в FreshHome Cleaning.</p>
+          </div>`;
+        form.reset();
+      } catch (error) {
+        message.textContent = "Не удалось отправить заявку. Попробуйте позже.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    function calculatePrice() {
+      const cleaningPrice = Number(document.getElementById("cleaningType").value);
+      const rooms = Number(document.getElementById("rooms").value);
+      const area = Number(document.getElementById("area").value);
+      const total = cleaningPrice * rooms * (area / 30);
+
+      document.getElementById("result").textContent =
+        Math.round(total).toLocaleString("ru-RU") + " ₽";
+    }
+
+    function orderCleaning() {
+      const cleaningType = document.getElementById("cleaningType");
+      const bookingService = document.querySelector('#bookingForm select[name="service"]');
+      const rooms = document.getElementById("rooms");
+      const area = document.getElementById("area");
+      const selectedService = cleaningType.options[cleaningType.selectedIndex].text;
+
+      const serviceMap = {
+        "Поддерживающая уборка": "Уборка квартиры",
+        "Генеральная уборка": "Генеральная уборка",
+        "Уборка после ремонта": "Уборка после ремонта"
+      };
+
+      bookingService.value = serviceMap[selectedService];
+
+      const details = "Количество комнат: " + rooms.value +
+        ". Площадь: " + area.options[area.selectedIndex].text;
+
+      document.querySelector('#bookingForm textarea[name="comment"]').value =
+        details + ". Предварительная стоимость: " +
+        document.getElementById("result").textContent;
+
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("cleaningType").addEventListener("change", calculatePrice);
+    document.getElementById("rooms").addEventListener("change", calculatePrice);
+    document.getElementById("area").addEventListener("change", calculatePrice);
+    calculatePrice();
+  </script>
+</body>
+</html>
